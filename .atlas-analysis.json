@@ -1,0 +1,115 @@
+{
+  "projectType": "api-service",
+  "projectName": "Safe Events Service",
+  "projectDescription": "Handle Safe indexing events from Transaction Service and deliver as HTTP webhooks",
+  "theme": "aspen",
+  "primaryColor": "#bc574b",
+  "lightColor": "#f9f9f2",
+  "darkColor": "#44535c",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Integration",
+            "pages": [
+              "integration/overview",
+              "integration/webhook-setup",
+              "integration/event-filtering",
+              "integration/server-sent-events"
+            ]
+          },
+          {
+            "group": "Events",
+            "pages": [
+              "events/overview",
+              "events/multisig-transactions",
+              "events/confirmations",
+              "events/token-transfers",
+              "events/messages",
+              "events/delegates",
+              "events/reorgs"
+            ]
+          },
+          {
+            "group": "Deployment",
+            "pages": [
+              "deployment/installation",
+              "deployment/configuration",
+              "deployment/docker",
+              "deployment/database"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Webhooks",
+            "pages": [
+              "api/webhooks/create",
+              "api/webhooks/get",
+              "api/webhooks/update",
+              "api/webhooks/delete"
+            ]
+          },
+          {
+            "group": "Events",
+            "pages": [
+              "api/events/sse"
+            ]
+          },
+          {
+            "group": "Monitoring",
+            "pages": [
+              "api/monitoring/health"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Webhook management API with filtering by chain and address",
+    "Real-time event delivery via HTTP webhooks",
+    "Server-Sent Events (SSE) endpoint for Safe addresses",
+    "RabbitMQ integration for consuming Safe transaction events",
+    "Support for 18 different event types including multisig transactions, token transfers, and delegates",
+    "Admin panel for webhook configuration",
+    "Event filtering by chain ID, Safe address, and event type"
+  ],
+  "publicApiSurface": [
+    "POST /webhooks - Create a new webhook",
+    "GET /webhooks/:id - Get webhook by ID",
+    "PUT /webhooks/:id - Update webhook",
+    "DELETE /webhooks/:id - Delete webhook",
+    "GET /events/sse/:address - Server-Sent Events for Safe address",
+    "GET /health - Health check endpoint",
+    "GET /admin - Admin panel",
+    "NEW_CONFIRMATION - Multisig confirmation event",
+    "PENDING_MULTISIG_TRANSACTION - Proposed transaction event",
+    "EXECUTED_MULTISIG_TRANSACTION - Executed transaction event",
+    "DELETED_MULTISIG_TRANSACTION - Transaction deletion event",
+    "INCOMING_ETHER - Incoming Ether transfer event",
+    "OUTGOING_ETHER - Outgoing Ether transfer event",
+    "INCOMING_TOKEN - Incoming token transfer event",
+    "OUTGOING_TOKEN - Outgoing token transfer event",
+    "MODULE_TRANSACTION - Module transaction event",
+    "SAFE_CREATED - Safe creation event",
+    "MESSAGE_CREATED - Message creation event",
+    "MESSAGE_CONFIRMATION - Message confirmation event",
+    "REORG_DETECTED - Chain reorg detection event",
+    "NEW_DELEGATE - Delegate addition event",
+    "UPDATED_DELEGATE - Delegate update event",
+    "DELETED_DELEGATE - Delegate deletion event"
+  ]
+}
